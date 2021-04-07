@@ -1,0 +1,41 @@
+# Core_Functions 
+This module contains essential classes which are used in the [Main.py](https://github.com/CadellVDH/gardinette/wiki/Main.py#mainpy) script, or which are necessary for target value storage and retrieval. All classes used in [Main.py](https://github.com/CadellVDH/gardinette/wiki/Main.py#mainpy) inherit from threading.Thread and are used to initialize and run threads. 
+
+## target
+
+This class creates and accesses the Target.ini file. The Target.ini file stores target values for each controllable environmental variable. Simultaneous attempts to access the Target.ini file will result in a `No such Section` exception, but will not generally cause adverse effect if the exceptions are handled.
+
+### __init__(self)
+
+This function checks if the Target.ini file already exists and creates it using some default values if it doesn't. 
+
+**Arguments:** None
+
+**Returns:** None
+
+### getTarget(self, param, parent=None)
+
+This function obtains the corresponding target value for the parameter from the Target.ini file.
+
+**Arguments:** 
+* param - parameter to search Target.ini for
+* (optional) parent - section title to search, only used for "Light" currently
+
+**Returns:**
+* String - contains the target value for the parameter at the time of access
+* None - nothing if no section or search otherwise fails
+
+### setTarget(self, param, parent=None)
+
+This function updates the Target.ini file with new target values. 
+
+**Arguments:** 
+* param - parameter to search Target.ini for
+* (optional) parent - section title to search, only used for "Light" currently
+
+**Returns:**
+* String - 'Failed' if the function failed to write to Target.ini
+* None - nothing if function succeeded               
+
+
+
