@@ -1,6 +1,28 @@
 # Core_Functions 
 This module contains essential classes which are used in the [Main.py](https://github.com/CadellVDH/gardinette/wiki/Main.py#mainpy) script, or which are necessary for target value storage and retrieval. All classes used in [Main.py](https://github.com/CadellVDH/gardinette/wiki/Main.py#mainpy) inherit from threading.Thread and are used to initialize and run threads. 
 
+## dataGlance(threading.Thread) 
+
+This class periodically checks and displays temperature, humidity, and soil-moisture on the OLED display at 10 second intervals, and does so in it's own thread. The thread can be killed by setting `global_vars.data_glance_exit_flag` to `True`.
+
+This class inherits from threading.Thread. 
+
+### __init__(self)
+
+initializes OLED display based on i2c address in Pinout.ini
+
+**Arguments:** None
+
+**Returns:** None 
+
+### run(self)
+
+starts running a loop to continuously display data on the OLED 
+
+**Arguments:** None
+
+**Returns:** None 
+
 ## target
 
 This class creates and accesses the Target.ini file. The Target.ini file stores target values for each controllable environmental variable. Simultaneous attempts to access the Target.ini file will result in a `No such Section` exception, but will not generally cause adverse effect if the exceptions are handled.
@@ -36,6 +58,3 @@ This function updates the Target.ini file with new target values.
 **Returns:**
 * String - 'Failed' if the function failed to write to Target.ini
 * None - nothing if function succeeded               
-
-
-
