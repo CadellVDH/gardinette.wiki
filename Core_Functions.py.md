@@ -1,6 +1,30 @@
 # Core_Functions 
 This module contains essential classes which are used in the [Main.py](https://github.com/CadellVDH/gardinette/wiki/Main.py#mainpy) script, or which are necessary for target value storage and retrieval. All classes used in [Main.py](https://github.com/CadellVDH/gardinette/wiki/Main.py#mainpy) inherit from threading.Thread and are used to initialize and run threads. 
 
+## dataCollect(threading.Thread)
+
+This class collects sensor data and updates `global_vars.current_temperature`, `global_vars.current_humidity`, `global_vars.current_soil`, and `global_vars.current_float` based on actual sensor values. It also logs the values to a csv as well as if pump or lighting events occured.
+
+This class inherits from threading.Thread.
+
+### __init__(self, TEMP, FLOAT)
+
+initializes DHT22 sensor and gets starting values for `global_vars.current_temperature`, `global_vars.current_humidity`, `global_vars.current_soil`, and `global_vars.current_float` based on actual sensor values 
+
+**Arguments:**
+* TEMP - pin number for the temperature sensor
+* FLOAT - pin number for the float sensor 
+
+**Returns:** None
+
+### run(self)
+
+runs the thread which updates sensor data and logs it every 5 minutes to a csv file, along with pump and lighting events
+
+**Arguments:** None
+
+**Returns:** None
+
 ## dataGlance(threading.Thread) 
 
 This class periodically checks and displays temperature, humidity, and soil-moisture on the OLED display at 10 second intervals, and does so in it's own thread. The thread can be killed by setting `global_vars.data_glance_exit_flag` to `True`.
