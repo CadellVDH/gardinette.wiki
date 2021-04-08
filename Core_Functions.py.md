@@ -1,6 +1,41 @@
 # Core_Functions 
 This module contains essential classes which are used in the [Main.py](https://github.com/CadellVDH/gardinette/wiki/Main.py#mainpy) script, or which are necessary for target value storage and retrieval. All classes used in [Main.py](https://github.com/CadellVDH/gardinette/wiki/Main.py#mainpy) inherit from threading.Thread and are used to initialize and run threads. 
 
+## actuatorControl(threading.Thread)
+
+This class monitors the most recent sensor data and controls timing of the actuators. The fan timing is determined based off temperature and humidity; the pump timing is based off the soil-moisture sensor and the float sensor, and the light timing is simply based off user choice. 
+
+### __init__(self, pi, PUMP, LIGHT, FAN_ONE, FAN_TWO) 
+
+stores instance specific pin numbers, as well as the instances of `pigpio.pi()` and `target()` 
+
+**Arguments:** 
+* pi - instance of pigpio.pi(), to communicate with GPIO pins 
+* PUMP - pump in number
+* LIGHT - light pin number
+* FAN_ONE - exhaust fan pin number
+* FAN_TWO - intake fan pin number
+
+**Returns:** None
+
+### endTime(self, start, hours) 
+
+determines end time given a start time and length in hours
+
+**Arguments:** 
+* start - start time formatted as `HH:MM`
+* hours - number of hours, rounded to whole minutes
+
+**Returns:** string - `HH:MM` formatted end time
+
+### run(self)
+
+controls all actuators on a loop, based on values in the Target.ini file and sensor data
+
+**Arguments:** None
+
+**Returns:** None
+
 ## dataCollect(threading.Thread)
 
 This class collects sensor data and updates `global_vars.current_temperature`, `global_vars.current_humidity`, `global_vars.current_soil`, and `global_vars.current_float` based on actual sensor values. It also logs the values to a csv as well as if pump or lighting events occured.
