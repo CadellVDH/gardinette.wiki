@@ -106,3 +106,14 @@ allows user to select from the choice list
 **Returns:**
 * int - chosen value
 * None - if user selected no value
+
+### target_select()
+
+allows user to adjust box target values by calling [menu()](https://github.com/CadellVDH/gardinette/wiki/helpers.py/_edit#menu) and [param_adjust()](https://github.com/CadellVDH/gardinette/wiki/helpers.py/_edit#param_adjustchoice_list-unit)
+
+**Arguments:** None
+
+**Returns:**
+* int - target value
+* [menu_tree()](https://github.com/CadellVDH/gardinette/wiki/helpers.py/_edit#menu_tree) object - node selected by user
+* None - if user selected no value or parameter 
