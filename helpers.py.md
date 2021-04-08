@@ -93,6 +93,14 @@ gets a sampled reading of the ADC
 
 **Returns:** int - raw ADC reading
 
+### getSoilMoisture()
+
+gets the current soil moisture by calling [adc_read()](https://github.com/CadellVDH/gardinette/wiki/helpers.py/_edit#adc_readretry1) and using the regression variables in the Pinout.ini file
+
+**Arguments:** None
+
+**Returns:** int - soil moisture value between 20% and 80%
+
 ### getTempHumidity(DHT_SENSOR, samples=2)
 
 obtains the current temperature and humidity 
