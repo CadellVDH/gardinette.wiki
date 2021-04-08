@@ -2,6 +2,43 @@
 
 The helpers.py modules contains necessary data structures for the Core_Functions.py module and the main script. It also contains many abstractions for interacting with sensors and the OLED display. 
 
+## oled_utility
+
+This class initializes and writes to the OLED display.
+
+### __init__(self, width, height, address)
+
+initializes OLED library i2c instance 
+
+**Arguments:**
+* width - OLED width in pixels
+* height - OLED height in pixels
+* address - OLED i2c address
+
+**Returns:** None
+
+### write_center(self, message, font_size=10, title="")
+
+writes a message to the center of the OLED display 
+
+**Arguments:**
+* message - message to write to OLED
+* font_size - text size, defaults to `10`
+* title - message to write to top of screen, defaults to nothing
+
+**Returns:** None
+
+### write(self, message, x_pos, y_pos, font_size=10, clear=True)
+
+writes a message at any location on screen
+
+**Arguments:**
+* message - message to write to OLED
+* x_pos - x position on OLED
+* y_pos - y position on OLED
+* font_size - text size, defaults to `10`
+* clear - clears screen before write if `True`, otherwise does not, defaults to `True`
+
 ## pinout
 
 This class creates the Pinout.ini file if it doesn't exist and accesses the Pinout.ini file. This is done to accommodate alternate carrier boards with different pinouts and additionally sensor and actuators.
