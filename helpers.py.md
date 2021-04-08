@@ -93,6 +93,16 @@ gets a sampled reading of the ADC
 
 **Returns:** int - raw ADC reading
 
+### getFloat(pi, FLOAT)
+
+gets float sensor status
+
+**Arguments:** 
+* pi - instance of pigpio.pi() object
+* FLOAT - int, float sensor pin number
+
+**Returns:** bool - `True` if floating, `False` otherwise
+
 ### getSoilMoisture()
 
 gets the current soil moisture by calling [adc_read()](https://github.com/CadellVDH/gardinette/wiki/helpers.py/_edit#adc_readretry1) and using the regression variables in the Pinout.ini file
