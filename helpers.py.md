@@ -14,7 +14,7 @@ creates root node for menu tree
 
 adds a child node to parent
 
-**Arguments:** child - child node to add
+**Arguments:** child - [menu_tree()](https://github.com/CadellVDH/gardinette/wiki/helpers.py#menu_tree) object, child node to add
 
 **Returns: None
 
@@ -27,9 +27,9 @@ This class initializes and writes to the OLED display.
 initializes OLED library i2c instance 
 
 **Arguments:**
-* width - OLED width in pixels
-* height - OLED height in pixels
-* address - OLED i2c address
+* width - int, OLED width in pixels
+* height - int, OLED height in pixels
+* address - 10-bit int, OLED i2c address
 
 **Returns:** None
 
@@ -38,9 +38,9 @@ initializes OLED library i2c instance
 writes a message to the center of the OLED display 
 
 **Arguments:**
-* message - message to write to OLED
-* font_size - text size, defaults to `10`
-* title - message to write to top of screen, defaults to nothing
+* message - string, message to write to OLED
+* font_size - int, text size, defaults to `10`
+* title - string, message to write to top of screen, defaults to nothing
 
 **Returns:** None
 
@@ -49,11 +49,11 @@ writes a message to the center of the OLED display
 writes a message at any location on screen
 
 **Arguments:**
-* message - message to write to OLED
-* x_pos - x position on OLED
-* y_pos - y position on OLED
-* font_size - text size, defaults to `10`
-* clear - clears screen before write if `True`, otherwise does not, defaults to `True`
+* message - string, message to write to OLED
+* x_pos - int, x position on OLED
+* y_pos - int, y position on OLED
+* font_size - int, text size, defaults to `10`
+* clear - bool, clears screen before write if `True`, otherwise does not, defaults to `True`
 
 ## pinout
 
@@ -71,7 +71,7 @@ creates the default Pinout.ini file if it doesn't exist
 
 accesses Pinout.ini file to get pin number for peripherals based on name
 
-**Arguments:** pin - peripheral to get pin number for
+**Arguments:** pin - int, peripheral to get pin number for
 
 **Returns:** int - pin number for the peripheral
 
@@ -79,7 +79,7 @@ accesses Pinout.ini file to get pin number for peripherals based on name
 
 access Pinout.ini file to get i2c address for i2c peripheral devices
 
-**Arguments:** device - string with i2c device name
+**Arguments:** device - string, i2c device name
 
 **Returns:** string - i2c address for the device
 
@@ -92,5 +92,17 @@ determines which target parameter the user wants to select
 **Arguments:** None
 
 **Returns:**
-* menu_tree object - node which the user selected
+* [menu_tree()](https://github.com/CadellVDH/gardinette/wiki/helpers.py#menu_tree) object - node which the user selected
 * None - if user selected no node
+
+### param_adjust(choice_list, unit="")
+
+allows user to select from the choice list
+
+**Arguments:** 
+* choice_list - list, contains all choices user can choose from
+* unit - string, unit for choice type (ex: F, C, hours, etc)
+
+**Returns:**
+* int - chosen value
+* None - if user selected no value
