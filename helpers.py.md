@@ -104,6 +104,14 @@ writes to the Pinout.ini file
 
 **Returns:** None
 
+### easy_input(prompt)
+
+easily prompt users for yes or no questions
+
+**Arguments:** prompt - string, question to ask user
+
+**Returns:** bool - `True` if user selected yes or `False` if the user selected no
+
 ### getFloat(pi, FLOAT)
 
 gets float sensor status
