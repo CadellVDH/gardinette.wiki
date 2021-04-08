@@ -85,7 +85,19 @@ access Pinout.ini file to get i2c address for i2c peripheral devices
 
 ## Helper Functions
 
-### menu
+### getTempHumidity(DHT_SENSOR, samples=2)
+
+obtains the current temperature and humidity 
+
+**Arguments:** 
+* DHT_SENSOR - pigpiodht DHT22 object
+* samples - int, number of valid samples needed for a reading
+
+**Returns:**
+* float - temperature value
+* float - humidity value
+
+### menu()
 
 determines which target parameter the user wants to select
 
