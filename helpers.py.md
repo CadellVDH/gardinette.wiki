@@ -66,3 +66,19 @@ access Pinout.ini file to get i2c address for i2c peripheral devices
 **Arguments:** device - string with i2c device name
 
 **Returns:** string - i2c address for the device
+
+## menu_tree
+
+This class creates a data structure to store menu option.
+
+### __init__(self, option)
+
+creates root node for menu tree
+
+### add_child(self, child)
+
+adds a child node to parent
+
+**Arguments:** child - child node to add
+
+**Returns: None
