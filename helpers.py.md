@@ -93,6 +93,17 @@ gets a sampled reading of the ADC
 
 **Returns:** int - raw ADC reading
 
+### config_write(section, name, value)
+
+writes to the Pinout.ini file
+
+**Arguments:**
+* section - string, section name
+* name - string, name of value to be changed
+* value - string, value to change to 
+
+**Returns:** None
+
 ### getFloat(pi, FLOAT)
 
 gets float sensor status
