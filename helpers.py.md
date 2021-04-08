@@ -85,6 +85,14 @@ access Pinout.ini file to get i2c address for i2c peripheral devices
 
 ## Helper Functions
 
+### adc_read(retry=1)
+
+gets a sampled reading of the ADC
+
+**Arguments:** retry - int, number of samples per reading, defaults to 1
+
+**Returns:** int - raw ADC reading
+
 ### getTempHumidity(DHT_SENSOR, samples=2)
 
 obtains the current temperature and humidity 
