@@ -2,6 +2,22 @@
 
 The helpers.py modules contains necessary data structures for the Core_Functions.py module and the main script. It also contains many abstractions for interacting with sensors and the OLED display. 
 
+## menu_tree
+
+This class creates a data structure to store menu option.
+
+### __init__(self, option)
+
+creates root node for menu tree
+
+### add_child(self, child)
+
+adds a child node to parent
+
+**Arguments:** child - child node to add
+
+**Returns: None
+
 ## oled_utility
 
 This class initializes and writes to the OLED display.
@@ -67,18 +83,14 @@ access Pinout.ini file to get i2c address for i2c peripheral devices
 
 **Returns:** string - i2c address for the device
 
-## menu_tree
+## Helper Functions
 
-This class creates a data structure to store menu option.
+### menu
 
-### __init__(self, option)
+determines which target parameter the user wants to select
 
-creates root node for menu tree
+**Arguments:** None
 
-### add_child(self, child)
-
-adds a child node to parent
-
-**Arguments:** child - child node to add
-
-**Returns: None
+**Returns:**
+* menu_tree object - node which the user selected
+* None - if user selected no node
