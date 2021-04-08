@@ -20,7 +20,7 @@ accesses Pinout.ini file to get pin number for peripherals based on name
 
 **Arguments:** pin - peripheral to get pin number for
 
-**Returns:** int - pin number
+**Returns:** int - pin number for the peripheral
 
 ### getAddr(self, device)
 
