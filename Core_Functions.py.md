@@ -82,3 +82,24 @@ This function updates the Target.ini file with new target values.
 **Returns:**
 * String - 'Failed' if the function failed to write to Target.ini
 * None - nothing if function succeeded               
+
+
+## targetAdjust(threading.Thread)
+
+This class calls the `target_select()` function in it's own thread, and updates the Target.ini file based on the result.
+
+### __init__(self)
+
+creates the needed instance of `target()` object
+
+**Arguments:** None
+
+**Returns:** None
+
+### run(self)
+
+starts the thread and calls the `target_select()` function, then updates Target.ini file based on result 
+
+**Arguments:** None
+
+**Returns:** None
